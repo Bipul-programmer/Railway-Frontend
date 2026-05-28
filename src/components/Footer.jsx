@@ -30,7 +30,7 @@ const Footer = () => (
         {[
           {
             title: 'Features',
-            links: ['Live Status', 'Train Schedule', 'PNR Status', 'Seat Availability', 'Route Map'],
+            links: ['Live Status', 'PNR Status', 'Seat Availability', 'Route Map'],
           },
           {
             title: 'Company',

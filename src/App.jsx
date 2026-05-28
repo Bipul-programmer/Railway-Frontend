@@ -10,9 +10,9 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import LiveTracking from './pages/LiveTracking';
 import PNRStatus from './pages/PNRStatus';
-import Schedules from './pages/Schedules';
 import SeatAvailability from './pages/SeatAvailability';
 import StationStatus from './pages/StationStatus';
+import ProtectedRoute from './components/ProtectedRoute';
 
 const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -45,17 +45,16 @@ const App = () => {
           <main className="pt-24 min-h-[calc(100vh-200px)]">
             <AnimatePresence mode="wait">
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/search" element={<TrainResults />} />
+                <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+                <Route path="/search" element={<ProtectedRoute><TrainResults /></ProtectedRoute>} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
-                <Route path="/live" element={<LiveTracking />} />
-                <Route path="/live/:trainNumber" element={<LiveTracking />} />
-                <Route path="/pnr" element={<PNRStatus />} />
-                <Route path="/schedules" element={<Schedules />} />
-                <Route path="/schedules/:trainNumber" element={<Schedules />} />
-                <Route path="/seat-availability" element={<SeatAvailability />} />
-                <Route path="/stations" element={<StationStatus />} />
+                <Route path="/live" element={<ProtectedRoute><LiveTracking /></ProtectedRoute>} />
+                <Route path="/live/:trainNumber" element={<ProtectedRoute><LiveTracking /></ProtectedRoute>} />
+                <Route path="/pnr" element={<ProtectedRoute><PNRStatus /></ProtectedRoute>} />
+                <Route path="/pnr/:pnrNumber" element={<ProtectedRoute><PNRStatus /></ProtectedRoute>} />
+                <Route path="/seat-availability" element={<ProtectedRoute><SeatAvailability /></ProtectedRoute>} />
+                <Route path="/stations" element={<ProtectedRoute><StationStatus /></ProtectedRoute>} />
               </Routes>
             </AnimatePresence>
           </main>

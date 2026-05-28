@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Search, FileText, CheckCircle, Clock, Train, MapPin, Users, ChevronLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 
 const PNRStatus = () => {
   const { user } = useAuth();
-  const [pnr, setPnr] = useState('');
+  const { pnrNumber } = useParams();
+  const [pnr, setPnr] = useState(pnrNumber || '');
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const fetchPNRStatus = async (pnrToFetch) => {
     setLoading(true);
     setError('');
     setResult(null);
@@ -24,7 +24,7 @@ const PNRStatus = () => {
         headers['Authorization'] = `Bearer ${user.token}`;
       }
 
-      const res = await fetch(`${API_URL}/api/pnr/${pnr}`, {
+      const res = await fetch(`${API_URL}/api/pnr/${pnrToFetch}`, {
         method: 'GET',
         headers,
       });
@@ -62,6 +62,22 @@ const PNRStatus = () => {
       setLoading(false);
     }
   };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (pnr.length === 10) {
+      fetchPNRStatus(pnr);
+    } else {
+      setError('Please enter a valid 10-digit PNR number.');
+    }
+  };
+
+  useEffect(() => {
+    if (pnrNumber && pnrNumber.length === 10) {
+      setPnr(pnrNumber);
+      fetchPNRStatus(pnrNumber);
+    }
+  }, [pnrNumber]);
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen">

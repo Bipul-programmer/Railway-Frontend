@@ -22,7 +22,6 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
   const navLinks = [
     { label: 'Live Status', to: '/live' },
     { label: 'Station Status', to: '/stations' },
-    { label: 'Schedules', to: '/schedules' },
     { label: 'PNR Status', to: '/pnr' },
   ];
 
